@@ -1893,11 +1893,13 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-tap-highl
   .preview-workspace{display:block}
   .custom-panel{display:none!important}
   .preview-topbar{display:none!important}
-  .preview-workspace{height:auto!important;min-height:100vh;padding:0!important;display:block!important}
-  .preview-stage{height:auto!important;min-height:100vh;padding:0!important;display:block!important;align-items:stretch!important;justify-content:flex-start!important}
-  .device-frame{width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
-  .device-viewport{height:auto!important;max-height:none!important;border-radius:0!important}
-  .inv-scroll{height:auto!important;max-height:none!important;overflow:visible!important}
+  .preview-workspace{height:100vh!important;padding:0!important;display:block!important;overflow:hidden}
+  .preview-stage{height:100vh!important;padding:0!important;display:block!important}
+  .device-frame{width:100%!important;max-width:none!important;height:100vh!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important}
+  .device-viewport{height:100vh!important;max-height:none!important;border-radius:0!important}
+  .inv-scroll{height:100vh!important;max-height:none!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+  .op-layer{position:absolute!important;inset:0!important}
+  .op-frame{width:100%!important;height:100%!important;border:0!important;display:block}
 </style>
 </head>
 <body>
