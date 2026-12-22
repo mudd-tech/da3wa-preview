@@ -6,9 +6,7 @@
 <title>دعوة | Da3wa — فرحتك تبدأ بدعوة</title>
 <meta name="description" content="دعوة | Da3wa — تصميم دعوات رقمية تفاعلية فاخرة بستائر ملكية وأختام شمعية ثلاثية الأبعاد وصور للعروسين وآيات قرآنية وعدّاد تنازلي وتأكيد حضور.">
 <meta name="theme-color" content="#0d2b22">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;500;600;700;800&family=Lalezar&family=Rakkas&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
 <style>
 /* ==========================================================================
    1. DESIGN TOKENS & BASE RESET
@@ -2829,7 +2827,7 @@ iframe.fi-map {
   }
   function opDoc(op, vars) {
     return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
-      + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap">'
+      + ''
       + '<style>html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent}'
       + op.css + '</style>'
       + '<style>:root{' + vars + '}</style></head><body>'
@@ -3281,6 +3279,16 @@ iframe.fi-map {
 
   // Initial Render
   renderGallery("all");
+
+  // Direct single-invitation link: ?card=N opens that template on its own.
+  try {
+    const qp = new URLSearchParams(location.search);
+    if (qp.has("card")) {
+      const n = parseInt(qp.get("card"), 10);
+      const pick = TEMPLATES[(Number.isFinite(n) ? Math.abs(n) : 0) % TEMPLATES.length];
+      if (pick) setTimeout(() => { try { openPreview(pick.id); } catch (e) {} }, 40);
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
